@@ -4,6 +4,11 @@ All notable changes to Atmos for iOS. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and versions follow
 [Semantic Versioning](https://semver.org/). Each tutorial step is one minor version until 1.0.0.
 
+## [Unreleased]
+### Fixed
+- Arabic times read in the natural order ("ص 7:46", not the AM/PM word first). Found by
+  comparing the Arabic screenshots with the Flutter app.
+
 ## [1.0.0] — step 07, quality & release
 ### Added
 - End-to-end UI test of the city-search journey against the real API, in English, Turkish

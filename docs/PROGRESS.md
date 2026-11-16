@@ -18,6 +18,15 @@
 | 06 Integration | ✅ Done | `step-06-integration` |
 | 07 Quality & release | ✅ Done | `step-07-quality-release` |
 
+## Fixes after 1.0.0
+- **Arabic time order** (`fix/arabic-time-order`): times were wrapped in a left-to-right
+  isolate, so Arabic "7:46 ص" showed the AM/PM word first for a right-to-left reader. Times now
+  use a *first strong* isolate (U+2068): Arabic times read right to left, English and Turkish
+  times stay left to right. Found by comparing with the Flutter app's Arabic screenshots.
+  **Lesson:** "isolate every value" is not right for every value; a time contains a word. Four
+  apps of the same product review each other. (Compiled and tested on macOS in CI only: the
+  presentation target does not build on Linux.)
+
 ## After 1.0 (optional)
 - Native-speaker review of tr and ar; VoiceOver pass on a real iPhone.
 - Snapshot comparison in CI (fail on unexpected screenshot changes).
