@@ -26,6 +26,10 @@
   **Lesson:** "isolate every value" is not right for every value; a time contains a word. Four
   apps of the same product review each other. (Compiled and tested on macOS in CI only: the
   presentation target does not build on Linux.)
+- **UI test network wait** (`fix/ui-test-network-wait`): after the merge above, the Arabic
+  journey failed on `main` with the same code that had just passed: Open-Meteo was slow, and the
+  test waited 30 s while the app correctly retries for up to ~48 s. The test now waits 60 s.
+  **Lesson:** a test against a real network needs a budget at least as long as the app's own.
 
 ## After 1.0 (optional)
 - Native-speaker review of tr and ar; VoiceOver pass on a real iPhone.

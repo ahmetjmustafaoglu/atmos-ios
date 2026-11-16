@@ -10,7 +10,10 @@ import XCTest
 /// saved as a PNG there; that is how the README screenshots are made.
 final class CitySearchJourneyTests: XCTestCase {
     private let istanbulID = 745_044
-    private let network: TimeInterval = 30
+    /// The real API: the app itself may take ~48 s (a 15 s timeout and two retries with
+    /// back-off), so the test waits longer than that. 30 s failed once on `main` while the app
+    /// was still correctly retrying (the same lesson as the React Native and Flutter apps).
+    private let network: TimeInterval = 60
 
     override func setUp() {
         continueAfterFailure = false
