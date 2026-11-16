@@ -43,11 +43,15 @@ public struct WeatherFormatter: Sendable {
     }
 
     /// `14:00` or `2:00 PM`, as the locale prefers, in the place's time zone.
+    ///
+    /// Isolated by its first letter, not forced left to right: Arabic writes `7:46 ص` (time,
+    /// then the AM/PM word), which must read right to left; forced left to right it showed the
+    /// word first. Found by comparing with the Flutter app's Arabic screenshots.
     public func hour(_ date: Date) -> String {
         var style = Date.FormatStyle(date: .omitted, time: .shortened)
         style.locale = locale
         style.timeZone = timeZone
-        return Self.isolate(date.formatted(style))
+        return Self.isolateByFirstLetter(date.formatted(style))
     }
 
     /// `Thursday`, `Perşembe`, `الخميس`.
@@ -79,6 +83,12 @@ public struct WeatherFormatter: Sendable {
     /// (Unicode UAX #9: LEFT-TO-RIGHT ISOLATE … POP DIRECTIONAL ISOLATE).
     public static func isolate(_ value: String) -> String {
         "\u{2066}\(value)\u{2069}"
+    }
+
+    /// Keeps `value` in one piece; its direction comes from its first letter (Unicode UAX #9:
+    /// FIRST STRONG ISOLATE … POP DIRECTIONAL ISOLATE). Arabic letters make it right to left.
+    public static func isolateByFirstLetter(_ value: String) -> String {
+        "\u{2068}\(value)\u{2069}"
     }
 
     /// Arabic with Latin digits (ADR-0005, point 7): without `numbers=latn`, Foundation

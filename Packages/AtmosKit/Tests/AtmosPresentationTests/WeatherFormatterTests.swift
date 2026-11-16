@@ -55,9 +55,20 @@ struct WeatherFormatterTests {
         #expect(wind.unicodeScalars.first == "\u{2066}")
         #expect(wind.unicodeScalars.last == "\u{2069}")
     }
+
+    @Test("times take their direction from the first letter, so Arabic reads right to left")
+    func timeDirection() {
+        let sunrise = Date(timeIntervalSince1970: 1_794_372_360) // 2026-11-11 07:46 in Istanbul
+        let arabic = formatter("ar").hour(sunrise)
+        #expect(arabic.unicodeScalars.first == "\u{2068}")
+        #expect(arabic.visible.contains("7:46"))
+        #expect(formatter("en").hour(sunrise).unicodeScalars.first == "\u{2068}")
+    }
 }
 
 private extension String {
     /// The visible text, without the invisible directional isolates.
-    var visible: String { String(unicodeScalars.filter { $0 != "\u{2066}" && $0 != "\u{2069}" }) }
+    var visible: String {
+        String(unicodeScalars.filter { !["\u{2066}", "\u{2068}", "\u{2069}"].contains($0) })
+    }
 }
