@@ -10,7 +10,10 @@ import XCTest
 /// saved as a PNG there; that is how the README screenshots are made.
 final class CitySearchJourneyTests: XCTestCase {
     private let istanbulID = 745_044
-    private let network: TimeInterval = 30
+    /// The real API: the app itself may take ~48 s (a 15 s timeout and two retries with
+    /// back-off), so the test waits longer than that. 30 s failed once on `main` while the app
+    /// was still correctly retrying (the same lesson as the React Native and Flutter apps).
+    private let network: TimeInterval = 60
 
     override func setUp() {
         continueAfterFailure = false
@@ -59,8 +62,25 @@ final class CitySearchJourneyTests: XCTestCase {
         row.tap()
 
         // Home: the real forecast for Istanbul.
-        XCTAssertTrue(app.staticTexts["home.hourly"].waitForExistence(timeout: network))
+        waitForForecast(app)
         save(app, "home", language)
+    }
+
+    /// Waits for the forecast like a user would: if the app shows its error screen (Open-Meteo
+    /// answers shared CI machines with "429 Too Many Requests" now and then, and the app
+    /// rightly does not retry a 4xx), tap "Try again", at most twice. A real bug still fails all
+    /// three tries, and the failure lists the texts that were on the screen.
+    @MainActor
+    private func waitForForecast(_ app: XCUIApplication) {
+        let hourly = app.staticTexts["home.hourly"]
+        let tryAgain = app.buttons["message.action"]
+        for _ in 0..<3 {
+            if hourly.waitForExistence(timeout: network) { return }
+            guard tryAgain.exists else { break }
+            tryAgain.tap()
+        }
+        let texts = app.staticTexts.allElementsBoundByIndex.prefix(12).map(\.label)
+        XCTFail("No forecast. On screen: \(texts.joined(separator: " | "))")
     }
 
     @MainActor

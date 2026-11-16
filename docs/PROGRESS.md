@@ -26,6 +26,15 @@
   **Lesson:** "isolate every value" is not right for every value; a time contains a word. Four
   apps of the same product review each other. (Compiled and tested on macOS in CI only: the
   presentation target does not build on Linux.)
+- **UI test network wait** (`fix/ui-test-network-wait`): after the merge above, the Arabic
+  journey failed on `main` with the same code that had just passed: Open-Meteo was slow, and the
+  test waited 30 s while the app correctly retries for up to ~48 s. The test now waits 60 s.
+  60 s failed too, in two languages. A request from the agent's machine then got **429 Too
+  Many Requests** from Open-Meteo: its free tier limits each IP address, and CI machines share
+  addresses. The app correctly shows its error screen (a 4xx is not retried), so the test now
+  does what a user does there: it taps "Try again", at most twice, and on failure lists the
+  texts on the screen. **Lessons:** a test against a real network needs a budget at least as
+  long as the app's own; and a failure must say what was on the screen, or you guess.
 
 ## After 1.0 (optional)
 - Native-speaker review of tr and ar; VoiceOver pass on a real iPhone.
