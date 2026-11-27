@@ -5,6 +5,10 @@ All notable changes to Atmos for iOS. The format follows
 [Semantic Versioning](https://semver.org/). Each tutorial step is one minor version until 1.0.0.
 
 ## [Unreleased]
+### Changed
+- Short rate limits from Open-Meteo (HTTP 429) are retried, waiting the `Retry-After` the server
+  asks for (up to 10 s), instead of showing an error.
+
 ### Fixed
 - On the day clocks change, the 7-day list no longer loses a day where clocks jump at
   midnight (Santiago, Havana, the Azores), and a repeated hour keeps both occurrences. Local

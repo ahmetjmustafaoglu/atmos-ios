@@ -16,6 +16,8 @@ enum Samples {
 actor FakeHTTPClient: HTTPClient {
     enum Reply {
         case response(Data, Int)
+        /// HTTP 429 "Too Many Requests", with the `Retry-After` header when given.
+        case tooManyRequests(retryAfter: String?)
         case failure(any Error)
     }
 
@@ -26,11 +28,13 @@ actor FakeHTTPClient: HTTPClient {
         self.replies = replies
     }
 
-    func get(_ url: URL) async throws -> (data: Data, statusCode: Int) {
+    func get(_ url: URL) async throws -> HTTPResponse {
         requested.append(url)
         guard !replies.isEmpty else { throw URLError(.notConnectedToInternet) }
         switch replies.removeFirst() {
-        case let .response(data, status): return (data, status)
+        case let .response(data, status): return HTTPResponse(data: data, statusCode: status)
+        case let .tooManyRequests(retryAfter):
+            return HTTPResponse(data: Data(), statusCode: 429, retryAfter: retryAfter)
         case let .failure(error): throw error
         }
     }

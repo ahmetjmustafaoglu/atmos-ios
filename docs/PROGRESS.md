@@ -42,6 +42,10 @@
   task. `LocalTimeParser` now reads the digits itself and applies the "compatible" rule with
   `TimeZone.secondsFromGMT`; tested over every clock change in every zone, on Linux and macOS.
   **Lesson:** one bug found in one app is a question to ask every other app.
+- **Retry 429 "Too Many Requests"** (`fix/retry-429`, ADR-0010): the owner decided that a
+  rate-limited request is retried, waiting the server's `Retry-After` (up to 10 s), instead of
+  showing an error. Same rule in all four apps; API_CONTRACT §4 updated. `HTTPClient` now
+  returns an `HTTPResponse` that carries the header.
 
 ## After 1.0 (optional)
 - Native-speaker review of tr and ar; VoiceOver pass on a real iPhone.
