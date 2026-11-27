@@ -74,6 +74,45 @@ struct RetryingHTTPClientTests {
         #expect(await fake.requested.count == 1)
     }
 
+    @Test("429 is retried after the Retry-After the server asks for")
+    func rateLimited() async throws {
+        let fake = FakeHTTPClient([.tooManyRequests(retryAfter: "3"), success])
+        let delays = Delays()
+        let client = RetryingHTTPClient(wrapping: fake, sleep: { await delays.record($0) })
+
+        #expect(try await client.get(url).statusCode == 200)
+        #expect(await delays.values == [.seconds(3)])
+    }
+
+    @Test("429 without a usable Retry-After is retried with the normal back-off")
+    func rateLimitedWithoutSeconds() async throws {
+        let date = "Wed, 21 Oct 2026 07:28:00 GMT"
+        let fake = FakeHTTPClient([.tooManyRequests(retryAfter: nil), .tooManyRequests(retryAfter: date), success])
+        let delays = Delays()
+        let client = RetryingHTTPClient(wrapping: fake, sleep: { await delays.record($0) })
+
+        #expect(try await client.get(url).statusCode == 200)
+        #expect(await delays.values == [.seconds(1), .seconds(2)])
+    }
+
+    @Test("given a Retry-After longer than 10 s, then 429 is not retried")
+    func rateLimitedTooLong() async throws {
+        let fake = FakeHTTPClient([.tooManyRequests(retryAfter: "60"), success])
+        let client = RetryingHTTPClient(wrapping: fake, sleep: { _ in })
+
+        #expect(try await client.get(url).statusCode == 429)
+        #expect(await fake.requested.count == 1)
+    }
+
+    @Test("given 429 every time, then the last answer comes back after two retries")
+    func rateLimitedEveryTime() async throws {
+        let fake = FakeHTTPClient(Array(repeating: .tooManyRequests(retryAfter: "1"), count: 3))
+        let client = RetryingHTTPClient(wrapping: fake, sleep: { _ in })
+
+        #expect(try await client.get(url).statusCode == 429)
+        #expect(await fake.requested.count == 3)
+    }
+
     @Test("gives up after two retries")
     func givesUp() async throws {
         let fake = FakeHTTPClient(Array(repeating: .response(Data(), 500), count: 3))

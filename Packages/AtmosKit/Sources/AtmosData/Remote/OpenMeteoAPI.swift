@@ -49,7 +49,8 @@ struct OpenMeteoAPI: Sendable {
     }
 
     private func send(_ url: URL) async throws -> Data {
-        let (data, status) = try await client.get(url)
+        let response = try await client.get(url)
+        let (data, status) = (response.data, response.statusCode)
         guard (200..<300).contains(status) else { throw HTTPStatusError(code: status) }
         return data
     }
