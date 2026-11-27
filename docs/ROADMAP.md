@@ -3,7 +3,7 @@
 Each step is a branch, and each branch contains everything from the step before.
 
 ```bash
-git clone https://github.com/AhmedJAbuSada/atmos-ios.git
+git clone https://github.com/ahmetjmustafaoglu/atmos-ios.git
 cd atmos-ios
 git switch step-03-domain-layer   # any step
 ```

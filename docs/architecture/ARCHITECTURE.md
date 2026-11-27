@@ -1,7 +1,7 @@
 # Architecture
 
 Atmos for iOS follows **Clean Architecture** with three layers, the same as the
-[Android version](https://github.com/AhmedJAbuSada/atmos-android/blob/main/docs/architecture/ARCHITECTURE.md).
+[Android version](https://github.com/ahmetjmustafaoglu/atmos-android/blob/main/docs/architecture/ARCHITECTURE.md).
 This document explains the *rules* for Swift. The *reasons* are in the [ADRs](adr/).
 
 ## 1. The one rule: dependencies point inwards

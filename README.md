@@ -6,7 +6,7 @@ with Clean Architecture, SwiftUI and an AI coding agent.**
 <!-- step-banner:start -->
 > ### 📍 You are on `main`: the finished app
 > This branch is the complete app. To **learn how it was built**, start at
-> [**Step 01 — Planning: documents before code**](https://github.com/AhmedJAbuSada/atmos-ios/tree/step-01-planning) and follow the steps in order:
+> [**Step 01 — Planning: documents before code**](https://github.com/ahmetjmustafaoglu/atmos-ios/tree/step-01-planning) and follow the steps in order:
 > each step branch has its own README that explains what that step is, why it exists,
 > and what changed. All steps: [ROADMAP.md](docs/ROADMAP.md).
 <!-- step-banner:end -->
@@ -26,7 +26,7 @@ with Clean Architecture, SwiftUI and an AI coding agent.**
 <sub>Recorded by CI from the real app on the iOS Simulator, with live weather
 ([CitySearchJourneyTests](UITests/CitySearchJourneyTests.swift)).</sub>
 
-> The [Android version](https://github.com/AhmedJAbuSada/atmos-android) is complete (v1.0.0).
+> The [Android version](https://github.com/ahmetjmustafaoglu/atmos-android) is complete (v1.0.0).
 
 ## Why this repository exists
 
@@ -50,10 +50,10 @@ Full details: [ROADMAP.md](docs/ROADMAP.md).
 
 | Platform | Repository |
 |---|---|
-| Android (Kotlin, Compose) | [atmos-android](https://github.com/AhmedJAbuSada/atmos-android) |
+| Android (Kotlin, Compose) | [atmos-android](https://github.com/ahmetjmustafaoglu/atmos-android) |
 | **iOS** (Swift, SwiftUI) | you are here |
-| React Native (TypeScript) | [atmos-react-native](https://github.com/AhmedJAbuSada/atmos-react-native) |
-| Flutter (Dart) | [atmos-flutter](https://github.com/AhmedJAbuSada/atmos-flutter) |
+| React Native (TypeScript) | [atmos-react-native](https://github.com/ahmetjmustafaoglu/atmos-react-native) |
+| Flutter (Dart) | [atmos-flutter](https://github.com/ahmetjmustafaoglu/atmos-flutter) |
 
 Same product documents, same architecture, same seven steps. Compare how each platform
 solves the same problem: Hilt vs a hand-written composition root, Room vs JSON files,
@@ -104,7 +104,7 @@ Each layer is a Swift package target, so the compiler enforces the dependency ru
 ## Author
 
 **Ahmed J. AbuSada**, senior mobile and front-end developer.
-GitHub: [@AhmedJAbuSada](https://github.com/AhmedJAbuSada)
+GitHub: [@ahmetjmustafaoglu](https://github.com/ahmetjmustafaoglu)
 
 ## License
 

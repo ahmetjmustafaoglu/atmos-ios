@@ -6,7 +6,7 @@ There is no code in this step, on purpose. A professional project starts by agre
 **what** to build, **why**, and **how the team will work**.
 
 This repository has a twist: the same product was already built for
-[Android](https://github.com/AhmedJAbuSada/atmos-android). So this step also shows **how a
+[Android](https://github.com/ahmetjmustafaoglu/atmos-android). So this step also shows **how a
 team builds one product on several platforms**: what is shared and what is not.
 
 ## Shared vs platform-specific
