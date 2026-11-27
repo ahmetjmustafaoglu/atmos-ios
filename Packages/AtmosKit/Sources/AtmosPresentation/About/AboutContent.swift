@@ -30,7 +30,8 @@ public struct AboutContent: View {
 
     enum Links {
         static let openMeteo = URL(string: "https://open-meteo.com/") ?? URL(fileURLWithPath: "/")
-        static let sourceCode = URL(string: "https://github.com/ahmetjmustafaoglu/atmos-ios") ?? URL(fileURLWithPath: "/")
+        static let sourceCode = URL(string: "https://github.com/ahmetjmustafaoglu/atmos-ios")
+            ?? URL(fileURLWithPath: "/")
     }
 }
 
