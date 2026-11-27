@@ -8,7 +8,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main, "step-*", "fix/*"]
+    branches: [main, "step-*", "fix/*", "task/*"]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -122,3 +122,19 @@ jobs:
           git add docs/screenshots
           git diff --cached --quiet || git commit -m "docs: update screenshots"
           git push
+
+  tasks:
+    name: Task grader (the hidden tests accept every correct fix, reject the rest)
+    # macOS: the task is an iOS bug, so it is graded with Apple's Foundation, as on a phone.
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+
+      - name: Grade task 001 against buggy, hard-coded, reference and alternative code
+        run: tasks/grade.sh > grade.log 2>&1 || { cat grade.log; python3 scripts/annotate-log.py grade.log "Task grader"; exit 1; }
+
+      - name: Show the grades
+        if: always()
+        run: cat grade.log
