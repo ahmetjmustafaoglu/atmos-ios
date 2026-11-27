@@ -15,5 +15,6 @@ is never lost.
 | [0007](0007-json-files-instead-of-swiftdata.md) | Storage: JSON files and `UserDefaults`, not SwiftData | Accepted |
 | [0008](0008-xcodegen-project.md) | Generate the Xcode project with XcodeGen | Accepted |
 | [0009](0009-cancellation-with-typed-throws.md) | Cancellation with typed throws: an explicit `DomainError.cancelled` | Accepted |
+| [0010](0010-retry-rate-limited-requests.md) | Retry rate-limited requests (HTTP 429), honouring Retry-After | Accepted |
 
 Template: copy [`template.md`](template.md).
