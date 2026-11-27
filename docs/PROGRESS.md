@@ -35,6 +35,13 @@
   does what a user does there: it taps "Try again", at most twice, and on failure lists the
   texts on the screen. **Lessons:** a test against a real network needs a budget at least as
   long as the app's own; and a failure must say what was on the screen, or you guess.
+- **Missing day on clock-change days** (`fix/dst-gap`): `DateFormatter` returned nil for a
+  midnight that does not exist (clocks jumping forward at midnight), so that day vanished from
+  the 7-day list; repeated hours resolved to their second occurrence; and on Linux it even
+  crashed on some zones. Found while turning the same bug in the React Native app into a graded
+  task. `LocalTimeParser` now reads the digits itself and applies the "compatible" rule with
+  `TimeZone.secondsFromGMT`; tested over every clock change in every zone, on Linux and macOS.
+  **Lesson:** one bug found in one app is a question to ask every other app.
 
 ## After 1.0 (optional)
 - Native-speaker review of tr and ar; VoiceOver pass on a real iPhone.
