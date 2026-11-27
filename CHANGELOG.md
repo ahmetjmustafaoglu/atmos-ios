@@ -6,6 +6,10 @@ All notable changes to Atmos for iOS. The format follows
 
 ## [Unreleased]
 ### Fixed
+- On the day clocks change, the 7-day list no longer loses a day where clocks jump at
+  midnight (Santiago, Havana, the Azores), and a repeated hour keeps both occurrences. Local
+  times are read with the "compatible" rule instead of `DateFormatter`, which returned nil for
+  a missing midnight; tested over every clock change in every time zone.
 - Arabic times read in the natural order ("ص 7:46", not the AM/PM word first). Found by
   comparing the Arabic screenshots with the Flutter app.
 
