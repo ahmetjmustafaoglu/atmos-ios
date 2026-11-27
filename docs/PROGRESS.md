@@ -3,7 +3,7 @@
 > Read this first at the start of every work session (human or AI). Update it at the end.
 
 **Current step:** 07, quality & release ✅ done. **iOS v1.0.0 is complete.**
-**Next up:** the same seven steps for React Native ([atmos-react-native](https://github.com/AhmedJAbuSada/atmos-react-native)), bare React Native CLI
+**Next up:** the same seven steps for React Native ([atmos-react-native](https://github.com/ahmetjmustafaoglu/atmos-react-native)), bare React Native CLI
 **Last updated:** 2026-11-11
 
 ## Status
@@ -52,6 +52,15 @@
 After a step is merged into `main`, add the "📍 You are on Step N" section to the top of
 that step branch's README (see earlier branches for the format), then push the branch. Doing
 it after the merge keeps `main`'s README free of step sections.
+
+## Hand-over (2026-11-27): branches waiting for CI
+The GitHub account was renamed to `ahmetjmustafaoglu`; old links redirect, and pushes to the old URL still
+work. The session that pushed these could no longer read CI results under the new name, so a
+new session (with the `ahmetjmustafaoglu/atmos-*` repositories selected) must check and merge:
+- `fix/dst-gap`: the clock-change fix (`DateFormatter` replaced). Green CI → merge into `main` with `--no-ff`.
+- `fix/github-name`: links to the new account name. Green CI → merge.
+
+After merging, move `release/1.0` only if the owner asks: it is the stable 1.0 snapshot.
 
 ## Notes for the next session
 - Real Open-Meteo responses are in `docs/api/samples/`.

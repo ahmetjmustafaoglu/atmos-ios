@@ -4,7 +4,7 @@
 
 The domain is what Atmos **knows and decides**, written with nothing but Foundation. It
 holds the same rules as the
-[Android domain](https://github.com/AhmedJAbuSada/atmos-android/blob/step-03-domain-layer/docs/steps/03-domain-layer.md).
+[Android domain](https://github.com/ahmetjmustafaoglu/atmos-android/blob/step-03-domain-layer/docs/steps/03-domain-layer.md).
 Reading the two side by side shows what is **architecture** (identical) and what is
 **language** (different).
 
