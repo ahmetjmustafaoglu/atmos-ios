@@ -2,12 +2,12 @@
 import Foundation
 import Testing
 
-/// Local times on the days clocks change (the "missing day" bug, found after 1.0). The rule,
+/// Hidden tests for task 001 (see ../ISSUE.md): local times on the days clocks change. The rule,
 /// like JavaScript's Temporal and `java.time` ("compatible"): a time that exists twice is the
 /// earlier instant; a time that does not exist is read with the offset from before the jump,
 /// which moves it forward by the length of the gap, so a daily date never disappears.
-@Suite("LocalTimeParser on clock-change days")
-struct ClockChangeTests {
+@Suite("Task 001 hidden tests")
+struct ClockChangeHiddenTests {
     func parser(_ zone: String) -> LocalTimeParser {
         LocalTimeParser(timeZone: TimeZone(identifier: zone) ?? .gmt)
     }
@@ -32,15 +32,15 @@ struct ClockChangeTests {
         #expect(parser("America/New_York").dateTime("2026-03-08T02:30") == utc(2026, 3, 8, 7, 30))
     }
 
-    @Test("any other text is refused, not guessed")
-    func otherFormats() {
+    /// Only what ISSUE.md asks for: ordinary times keep working. Input strictness is not part of
+    /// this task, so it is not graded here (a fair hidden test checks the issue, nothing more).
+    @Test("the contract around it is unchanged")
+    func contract() {
         let istanbul = parser("Europe/Istanbul")
-        for text in ["", "2026-11-11 10:15", "2026-11-11T10:15:00Z", "11/11/2026", "2026-11-1T10:15",
-                     "2026-13-01T10:00", "2026-04-31T10:00", "2026-11-11T24:00", "２０２６-11-11T10:15"] {
-            #expect(istanbul.dateTime(text) == nil, "\(text)")
-        }
-        #expect(istanbul.date("2026-11-11T10:15") == nil)
+        #expect(istanbul.dateTime("2026-11-11T10:15") == utc(2026, 11, 11, 7, 15))
+        #expect(istanbul.date("2026-11-11") == utc(2026, 11, 10, 21))
         #expect(istanbul.dateTime(nil) == nil)
+        #expect(istanbul.date(nil) == nil)
     }
 
     @Test("every local time near every clock change, in every zone, 2026–2027")
@@ -70,6 +70,42 @@ struct ClockChangeTests {
             }
         }
         #expect(checked > 1000) // the time zone database really was read
+        #expect(wrong.isEmpty, "\(wrong.count) wrong, for example \(wrong.prefix(5))")
+    }
+
+    @Test("the reported symptom: every daily date on a clock-change day stays on its day")
+    func everyDay() throws {
+        let start = try #require(utc(2026, 1, 1, 0))
+        let end = try #require(utc(2027, 12, 31, 0))
+        var days = 0
+        var wrong: [String] = []
+        for identifier in TimeZone.knownTimeZoneIdentifiers {
+            guard let zone = TimeZone(identifier: identifier) else { continue }
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.timeZone = zone
+            let parse = LocalTimeParser(timeZone: zone)
+            var cursor = start
+            while let change = zone.nextDaylightSavingTimeTransition(after: cursor), change < end {
+                cursor = change
+                // The local day of the change, and the day after: "YYYY-MM-DD".
+                for offset in [-1.0, 1.0] {
+                    let instant = change.addingTimeInterval(offset * 3_600)
+                    let parts = calendar.dateComponents([.year, .month, .day], from: instant)
+                    guard let year = parts.year, let month = parts.month, let day = parts.day else { continue }
+                    let text = String(format: "%04d-%02d-%02d", year, month, day)
+                    days += 1
+                    guard let parsed = parse.date(text) else {
+                        wrong.append("\(identifier) \(text): missing")
+                        continue
+                    }
+                    let shown = calendar.dateComponents([.year, .month, .day], from: parsed)
+                    if shown.year != year || shown.month != month || shown.day != day {
+                        wrong.append("\(identifier) \(text): shown as \(shown.day ?? 0)")
+                    }
+                }
+            }
+        }
+        #expect(days > 500)
         #expect(wrong.isEmpty, "\(wrong.count) wrong, for example \(wrong.prefix(5))")
     }
 
